@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker></defs>
+  <rect width="1200" height="520" fill="#fff"/>
+  <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ForexBot v1 · Arquitectura de componentes y flujo de datos</text>
+  <g font-size="13">
+    <rect x="30" y="90" width="190" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="125" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">API Twelve Data</text>
+    <text x="125" y="148" text-anchor="middle" fill="#7c2d12">time_series · JSON</text>
+    <text x="125" y="166" text-anchor="middle" fill="#7c2d12">clave en .env</text>
+
+    <rect x="270" y="90" width="210" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="375" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">data_collector.py</text>
+    <text x="375" y="148" text-anchor="middle" fill="#1e40af">descarga velas</text>
+    <text x="375" y="166" text-anchor="middle" fill="#1e40af">inserta sin duplicar</text>
+
+    <rect x="270" y="250" width="210" height="80" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="6 4" stroke-width="2"/>
+    <text x="375" y="283" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Planificador</text>
+    <text x="375" y="305" text-anchor="middle" fill="#1e40af">ejecuta el recolector cada N min</text>
+
+    <rect x="530" y="90" width="200" height="90" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="630" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">MySQL · forexbot</text>
+    <text x="630" y="146" text-anchor="middle" fill="#166534">tabla symbols</text>
+    <text x="630" y="164" text-anchor="middle" fill="#166534">tabla candles</text>
+
+    <rect x="530" y="250" width="200" height="80" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="630" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">data_reader.py</text>
+    <text x="630" y="305" text-anchor="middle" fill="#1e40af">get_candles() → Candle</text>
+
+    <rect x="530" y="400" width="200" height="80" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="630" y="433" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">analysis.py</text>
+    <text x="630" y="455" text-anchor="middle" fill="#1e40af">analyze() → veredicto</text>
+
+    <rect x="780" y="250" width="200" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="880" y="282" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">web.py (FastAPI)</text>
+    <text x="880" y="305" text-anchor="middle" fill="#1e40af">GET /api/symbols</text>
+    <text x="880" y="324" text-anchor="middle" fill="#1e40af">GET /api/candles</text>
+    <text x="880" y="343" text-anchor="middle" fill="#1e40af">GET /api/analyze</text>
+
+    <rect x="1020" y="250" width="160" height="110" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="1100" y="285" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">Navegador</text>
+    <text x="1100" y="308" text-anchor="middle" fill="#854d0e">HTML + CSS + JS</text>
+    <text x="1100" y="327" text-anchor="middle" fill="#854d0e">interfaz en español</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" font-size="12">
+    <line x1="270" y1="135" x2="222" y2="135" marker-end="url(#a)"/>
+    <line x1="222" y1="155" x2="268" y2="155" marker-end="url(#a)"/>
+    <line x1="480" y1="135" x2="528" y2="135" marker-end="url(#a)"/>
+    <line x1="375" y1="250" x2="375" y2="182" marker-end="url(#a)"/>
+    <line x1="630" y1="180" x2="630" y2="248" marker-end="url(#a)"/>
+    <line x1="630" y1="330" x2="630" y2="398" marker-end="url(#a)"/>
+    <path d="M730,440 L880,440 L880,362" marker-end="url(#a)"/>
+    <line x1="780" y1="290" x2="732" y2="290" marker-end="url(#a)"/>
+    <line x1="1020" y1="295" x2="982" y2="295" marker-end="url(#a)"/>
+    <line x1="982" y1="325" x2="1018" y2="325" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#475569">
+    <text x="246" y="125" text-anchor="middle">petición</text>
+    <text x="246" y="172" text-anchor="middle">velas</text>
+    <text x="504" y="125" text-anchor="middle">INSERT</text>
+    <text x="640" y="220">SELECT</text>
+    <text x="640" y="370">lista de Candle</text>
+    <text x="760" y="432">dict con result</text>
+    <text x="745" y="282">velas</text>
+    <text x="1000" y="288" text-anchor="middle">fetch</text>
+    <text x="1000" y="343" text-anchor="middle">JSON</text>
+  </g>
+</svg>

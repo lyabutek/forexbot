@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ForexBot v1 · Diagrama de infraestructura y red</text>
+
+  <!-- Internet -->
+  <rect x="40" y="80" width="1120" height="150" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <text x="60" y="108" font-size="16" font-weight="700" fill="#334155">Internet</text>
+  <rect x="120" y="125" width="300" height="85" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="270" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#9a3412">API Twelve Data</text>
+  <text x="270" y="182" text-anchor="middle" font-size="13" fill="#7c2d12">api.twelvedata.com · HTTPS 443</text>
+  <text x="270" y="200" text-anchor="middle" font-size="13" fill="#7c2d12">endpoint time_series (velas OHLC)</text>
+  <rect x="780" y="125" width="300" height="85" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="930" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#5b21b6">GitHub</text>
+  <text x="930" y="182" text-anchor="middle" font-size="13" fill="#4c1d95">Repositorio + GitHub Pages</text>
+  <text x="930" y="200" text-anchor="middle" font-size="13" fill="#4c1d95">Jira Cloud (tablero Kanban)</text>
+
+  <!-- Router -->
+  <rect x="470" y="265" width="260" height="70" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="600" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#155e75">Router / cortafuegos</text>
+  <text x="600" y="316" text-anchor="middle" font-size="13" fill="#164e63">192.168.1.1 · NAT · sin puertos abiertos</text>
+  <line x1="420" y1="185" x2="520" y2="265" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="780" y1="185" x2="680" y2="265" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+  <!-- LAN -->
+  <rect x="40" y="360" width="1120" height="370" rx="14" fill="#f8fafc" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="60" y="388" font-size="16" font-weight="700" fill="#155e75">Red local (LAN) 192.168.1.0/24</text>
+  <rect x="520" y="370" width="160" height="44" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="600" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">Switch / Wi-Fi</text>
+  <line x1="600" y1="335" x2="600" y2="370" stroke="#475569" stroke-width="2"/>
+
+  <!-- Server -->
+  <rect x="80" y="440" width="640" height="270" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="100" y="470" font-size="17" font-weight="700" fill="#1e3a8a">SRV-FOREXBOT · Windows 11 · IP fija 192.168.1.10</text>
+  <text x="100" y="492" font-size="13" fill="#1e40af">Python 3 (.venv) · C:\ForexBot · Firewall de Windows: entrada solo TCP 8000 desde la LAN</text>
+  <rect x="100" y="510" width="280" height="85" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="240" y="538" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Recolector en segundo plano</text>
+  <text x="240" y="559" text-anchor="middle" font-size="13" fill="#1e40af">data_collector.py</text>
+  <text x="240" y="578" text-anchor="middle" font-size="13" fill="#1e40af">actualiza pares cada N minutos</text>
+  <rect x="420" y="510" width="280" height="85" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="560" y="538" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Servidor web</text>
+  <text x="560" y="559" text-anchor="middle" font-size="13" fill="#1e40af">FastAPI + Uvicorn (web.py)</text>
+  <text x="560" y="578" text-anchor="middle" font-size="13" fill="#1e40af">0.0.0.0:8000 · HTTP</text>
+  <rect x="100" y="610" width="280" height="85" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="240" y="638" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">MySQL Server 8</text>
+  <text x="240" y="659" text-anchor="middle" font-size="13" fill="#166534">BD forexbot · 127.0.0.1:3306</text>
+  <text x="240" y="678" text-anchor="middle" font-size="13" fill="#166534">usuario forexbot_app · solo localhost</text>
+  <rect x="420" y="610" width="280" height="85" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="560" y="638" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Módulo de análisis</text>
+  <text x="560" y="659" text-anchor="middle" font-size="13" fill="#1e40af">analysis.py · analyze()</text>
+  <text x="560" y="678" text-anchor="middle" font-size="13" fill="#1e40af">data_reader.py · get_candles()</text>
+  <line x1="240" y1="595" x2="240" y2="608" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="418" y1="652" x2="382" y2="652" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="560" y1="595" x2="560" y2="608" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="600" y1="414" x2="400" y2="440" stroke="#475569" stroke-width="2"/>
+
+  <!-- Clients -->
+  <rect x="780" y="450" width="340" height="110" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="950" y="480" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">Cliente: PC / portátil</text>
+  <text x="950" y="503" text-anchor="middle" font-size="13" fill="#854d0e">Windows o Linux · navegador web</text>
+  <text x="950" y="523" text-anchor="middle" font-size="13" fill="#854d0e">IP por DHCP 192.168.1.100-199</text>
+  <text x="950" y="543" text-anchor="middle" font-size="13" fill="#854d0e">http://192.168.1.10:8000</text>
+  <rect x="780" y="590" width="340" height="110" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="950" y="620" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">Cliente: móvil / tablet</text>
+  <text x="950" y="643" text-anchor="middle" font-size="13" fill="#854d0e">Android o iOS · navegador</text>
+  <text x="950" y="663" text-anchor="middle" font-size="13" fill="#854d0e">Wi-Fi de la LAN · DHCP</text>
+  <text x="950" y="683" text-anchor="middle" font-size="13" fill="#854d0e">http://192.168.1.10:8000</text>
+  <line x1="600" y1="414" x2="860" y2="450" stroke="#475569" stroke-width="2"/>
+  <path d="M780,505 L740,505 L740,552 L702,552" fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <path d="M780,645 L750,645 L750,560 L700,560" fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="745" y="745" font-size="12" fill="#64748b">Línea discontinua amarilla: tráfico HTTP de los clientes al puerto 8000 del servidor</text>
+  <text x="60" y="745" font-size="12" fill="#64748b">Las IP son las previstas para la instalación</text>
+</svg>
