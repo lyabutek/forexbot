@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForexBot · Análisis automatizado de pares de divisas</title>
+<meta name="description" content="Proyecto final de 2º ASIR: bot en Python que recoge datos del mercado Forex, los guarda en MySQL y muestra un análisis en una web local.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="#">Forex<span>Bot</span></a>
+<nav><a href="#problema">Problema</a><a href="#objetivos">Objetivos</a><a href="#funciones">Funcionalidades</a><a href="#tecnologias">Tecnologías</a><a href="#diseno">Diseño</a><a href="#planificacion">Planificación</a><a href="#estado">Estado</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Proyecto de 2º CFGS ASIR · IES Triana · Curso 2026/27</p>
+<h1>ForexBot: sistema de análisis automatizado de pares de divisas</h1>
+<p class="lead">Un servidor en la red local que descarga cotizaciones del mercado Forex, las guarda en una base de datos MySQL, las analiza con reglas de análisis técnico y muestra el resultado en una web en español a la que se accede desde cualquier dispositivo de casa.</p>
+<div class="cta"><a class="btn" href="https://github.com/lyabutek/forexbot">Repositorio en GitHub</a><a class="btn ghost" href="https://artem156but.atlassian.net/jira/software/projects/KAN/boards/2">Tablero en Jira</a></div>
+<p class="autor">Autor: Artem Butenko</p>
+</div></section>
+
+<section id="problema"><div class="wrap">
+<h2>Necesidad que resuelve</h2>
+<div class="grid2">
+<p>Analizar el mercado de divisas a mano obliga a revisar varios pares y temporalidades cada pocas horas, aplicar siempre las mismas reglas y anotar el resultado. Es un trabajo repetitivo, lento y en el que es fácil equivocarse o saltarse un paso.</p>
+<p>ForexBot automatiza esa rutina: recoge los datos sin intervención, aplica de forma sistemática las reglas de análisis del autor y deja el veredicto listo en una página web. Además, el proyecto sirve para practicar lo propio de ASIR: instalar y asegurar un servidor, administrar una base de datos, configurar la red y publicar un servicio en la LAN.</p>
+</div></div></section>
+
+<section id="objetivos" class="alt"><div class="wrap">
+<h2>Objetivos</h2>
+<ol class="obj">
+<li>Montar un servidor Windows con IP fija que ofrezca el servicio web a la red local.</li>
+<li>Instalar y administrar MySQL con un usuario de permisos mínimos y copias de seguridad diarias.</li>
+<li>Descargar automáticamente velas OHLC de la API Twelve Data y guardarlas sin duplicados.</li>
+<li>Implementar en Python la función de análisis que devuelve un veredicto (compra, venta o esperar) con sus motivos.</li>
+<li>Ofrecer una interfaz web en español para consultar el mercado y el análisis desde el PC o el móvil.</li>
+<li>Documentar la instalación para que otra persona pueda reproducir el sistema.</li>
+</ol></div></section>
+
+<section id="funciones"><div class="wrap">
+<h2>Funcionalidades previstas</h2>
+<div class="cards">
+<div class="c"><h3>Recogida de datos</h3><p>Descarga periódica de velas de los pares configurados (EUR/USD, GBP/USD, USD/JPY…) en 15 min, 1 h y 4 h.</p></div>
+<div class="c"><h3>Almacenamiento</h3><p>Base de datos MySQL con las tablas symbols y candles y una clave única que evita velas repetidas.</p></div>
+<div class="c"><h3>Análisis técnico</h3><p>Tendencia por máximos y mínimos, niveles de soporte y resistencia, ATR y las reglas propias del autor.</p></div>
+<div class="c"><h3>Veredicto explicado</h3><p>Cada análisis indica compra, venta o esperar y qué reglas se cumplen o no.</p></div>
+<div class="c"><h3>Web en la LAN</h3><p>Panel con gráfico de velas, selector de par y temporalidad y estado del sistema, accesible desde cualquier dispositivo de la red.</p></div>
+<div class="c"><h3>Funcionamiento continuo</h3><p>El recolector trabaja en segundo plano, registra su actividad y se hace copia de la base de datos cada día.</p></div>
+</div></div></section>
+
+<section id="tecnologias" class="alt"><div class="wrap">
+<h2>Tecnologías</h2>
+<div class="tech">
+<div><h4>Sistemas</h4><p>Windows 11 (servidor) · clientes Windows, Linux, Android e iOS</p></div>
+<div><h4>Lenguaje</h4><p>Python 3 con entorno virtual (.venv)</p></div>
+<div><h4>Base de datos</h4><p>MySQL Server 8 · mysql-connector-python</p></div>
+<div><h4>Web</h4><p>FastAPI · Uvicorn · HTML, CSS y JavaScript</p></div>
+<div><h4>Datos externos</h4><p>API REST de Twelve Data (HTTPS)</p></div>
+<div><h4>Red y seguridad</h4><p>IP fija, cortafuegos de Windows, secretos en .env</p></div>
+<div><h4>Gestión</h4><p>Git y GitHub · GitHub Pages · Jira (Kanban)</p></div>
+<div><h4>Diseño</h4><p>Diagramas SVG · prototipo HTML</p></div>
+</div></div></section>
+
+<section id="diseno"><div class="wrap">
+<h2>Diseño técnico</h2>
+<p>El sistema funciona en un único servidor de la red local. El recolector guarda las velas en MySQL; el módulo de análisis las lee y la API web entrega el resultado al navegador.</p>
+<figure><img src="diagramas/infraestructura.png" alt="Diagrama de infraestructura y red de ForexBot"><figcaption>Infraestructura y red</figcaption></figure>
+<div class="grid2">
+<figure><img src="diagramas/componentes.png" alt="Diagrama de componentes y flujo de datos"><figcaption>Componentes y flujo de datos</figcaption></figure>
+<figure><img src="diagramas/modelo-datos.png" alt="Modelo de datos de MySQL"><figcaption>Modelo de datos</figcaption></figure>
+</div>
+<h3 class="sub">Prototipos de la interfaz</h3>
+<div class="protos">
+<figure><img src="prototipos/01-panel-mercado.png" alt="Prototipo del panel de mercado"><figcaption>Panel de mercado</figcaption></figure>
+<figure><img src="prototipos/02-detalle-analisis.png" alt="Prototipo del detalle del análisis"><figcaption>Detalle del análisis</figcaption></figure>
+<figure><img src="prototipos/03-estado-sistema.png" alt="Prototipo del estado del sistema"><figcaption>Estado del sistema</figcaption></figure>
+</div></div></section>
+
+<section id="planificacion" class="alt"><div class="wrap">
+<h2>Planificación</h2>
+<p>26 tareas en 6 fases, con una estimación de 130 horas entre diciembre de 2026 y mayo de 2027. El detalle de cada tarea está en <a href="https://artem156but.atlassian.net/jira/software/projects/KAN/boards/2">Jira</a> y en <a href="https://github.com/lyabutek/forexbot/blob/main/docs/planificacion.md">docs/planificacion.md</a>.</p>
+<div class="fases"><div class="fase actual"><div class="fh"><span class="fn">F1</span><div><h3>Planificación y diseño</h3><p>15/12/2026 – 20/12/2026 · 24 h</p></div></div><ul><li><span class='tid'>T01</span> Definir alcance y requisitos <span class='h'>3 h</span></li><li><span class='tid'>T02</span> Configurar tablero Kanban en Jira <span class='h'>2 h</span></li><li><span class='tid'>T03</span> Crear repositorio en GitHub <span class='h'>1 h</span></li><li><span class='tid'>T04</span> Redactar el README.md <span class='h'>3 h</span></li><li><span class='tid'>T05</span> Publicar la web en GitHub Pages <span class='h'>4 h</span></li><li><span class='tid'>T06</span> Diagramas de arquitectura e infraestructura <span class='h'>6 h</span></li><li><span class='tid'>T07</span> Prototipos de la interfaz web <span class='h'>5 h</span></li></ul></div><div class="fase"><div class="fh"><span class="fn">F2</span><div><h3>Infraestructura y entorno</h3><p>07/01/2027 – 22/01/2027 · 12 h</p></div></div><ul><li><span class='tid'>T08</span> Preparar el entorno Python <span class='h'>2 h</span></li><li><span class='tid'>T09</span> Instalar y configurar MySQL Server <span class='h'>3 h</span></li><li><span class='tid'>T10</span> Crear el esquema de la base de datos <span class='h'>3 h</span></li><li><span class='tid'>T11</span> Configurar la red del servidor <span class='h'>3 h</span></li><li><span class='tid'>T12</span> Gestión de secretos con .env <span class='h'>1 h</span></li></ul></div><div class="fase"><div class="fh"><span class="fn">F3</span><div><h3>Obtención y almacenamiento de datos</h3><p>25/01/2027 – 19/02/2027 · 21 h</p></div></div><ul><li><span class='tid'>T13</span> Cliente de la API Twelve Data <span class='h'>5 h</span></li><li><span class='tid'>T14</span> Recolector de datos (data_collector) <span class='h'>6 h</span></li><li><span class='tid'>T15</span> Lector de datos (data_reader) <span class='h'>4 h</span></li><li><span class='tid'>T16</span> Recolección en segundo plano <span class='h'>6 h</span></li></ul></div><div class="fase"><div class="fh"><span class="fn">F4</span><div><h3>Módulo de análisis</h3><p>22/02/2027 – 26/03/2027 · 28 h</p></div></div><ul><li><span class='tid'>T17</span> Indicadores base <span class='h'>10 h</span></li><li><span class='tid'>T18</span> Función analyze() y veredicto <span class='h'>12 h</span></li><li><span class='tid'>T19</span> Pruebas del módulo de análisis <span class='h'>6 h</span></li></ul></div><div class="fase"><div class="fh"><span class="fn">F5</span><div><h3>Interfaz web</h3><p>29/03/2027 – 30/04/2027 · 22 h</p></div></div><ul><li><span class='tid'>T20</span> API REST con FastAPI <span class='h'>6 h</span></li><li><span class='tid'>T21</span> Interfaz web en español <span class='h'>14 h</span></li><li><span class='tid'>T22</span> Acceso desde la red local <span class='h'>2 h</span></li></ul></div><div class="fase"><div class="fh"><span class="fn">F6</span><div><h3>Pruebas, despliegue y documentación</h3><p>03/05/2027 – 28/05/2027 · 23 h</p></div></div><ul><li><span class='tid'>T23</span> Pruebas de integración <span class='h'>6 h</span></li><li><span class='tid'>T24</span> Copias de seguridad de MySQL <span class='h'>3 h</span></li><li><span class='tid'>T25</span> Manual de instalación y de usuario <span class='h'>6 h</span></li><li><span class='tid'>T26</span> Memoria y presentación final <span class='h'>8 h</span></li></ul></div></div>
+</div></section>
+
+<section id="estado"><div class="wrap">
+<h2>Estado actual</h2>
+<div class="estado"><div class="bar"><div style="width:18%"></div></div>
+<p><strong>Fase 1: planificación y diseño.</strong> El tablero Kanban, el repositorio, esta página, los diagramas y los prototipos están creados y en revisión. La siguiente fase es preparar el servidor, MySQL y la red, a partir de enero de 2027.</p></div>
+</div></section>
+
+<footer><div class="wrap"><p>ForexBot · Artem Butenko · 2º ASIR, IES Triana (Sevilla)</p><p><a href="https://github.com/lyabutek/forexbot">GitHub</a> · <a href="https://artem156but.atlassian.net/jira/software/projects/KAN/boards/2">Jira</a></p></div></footer>
+</body></html>
