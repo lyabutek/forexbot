@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Prototipo ForexBot</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#0b1220;color:#e2e8f0}
+.screen{width:1280px;height:800px;display:flex;flex-direction:column;border-bottom:4px solid #1e293b}
+header{height:60px;background:#111a2e;display:flex;align-items:center;padding:0 24px;gap:28px;border-bottom:1px solid #1e293b}
+.logo{font-weight:800;font-size:20px;color:#38bdf8}.logo span{color:#e2e8f0}
+nav a{color:#94a3b8;text-decoration:none;margin-right:20px;font-size:15px}nav a.on{color:#fff;border-bottom:2px solid #38bdf8;padding-bottom:18px}
+.right{margin-left:auto;font-size:13px;color:#94a3b8}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px}
+main{flex:1;padding:22px 24px;display:grid;gap:18px}
+.card{background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:16px}
+.card h3{font-size:14px;color:#94a3b8;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.ctrl{display:flex;gap:12px;align-items:center}
+.sel{background:#0b1220;border:1px solid #334155;border-radius:8px;padding:9px 14px;font-size:15px;min-width:150px}
+.btn{background:#0284c7;color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;font-size:15px}
+.tf{display:flex;gap:6px}.tf div{padding:8px 12px;border-radius:7px;background:#0b1220;border:1px solid #334155;font-size:14px}.tf .on{background:#0369a1;border-color:#0369a1}
+.big{font-size:30px;font-weight:700}.green{color:#22c55e}.red{color:#ef4444}.amber{color:#f59e0b}.muted{color:#94a3b8;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #1e293b;text-align:left}th{color:#94a3b8;font-weight:600}
+.verd{border-radius:12px;padding:18px;text-align:center}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.ok{background:#14532d;color:#86efac}.warn{background:#78350f;color:#fcd34d}.bad{background:#7f1d1d;color:#fca5a5}
+.note{position:absolute;background:#fde047;color:#422006;font-size:12px;padding:6px 9px;border-radius:6px;font-weight:600;box-shadow:0 2px 6px #0006}
+</style></head><body>
+
+<section class="screen" id="panel" style="position:relative">
+<header><div class="logo">Forex<span>Bot</span></div><nav><a class="on">Panel de mercado</a><a>Detalle del análisis</a><a>Estado del sistema</a></nav><div class="right"><span class="dot"></span>Datos actualizados hace 2 min</div></header>
+<main style="grid-template-columns:2.2fr 1fr;grid-template-rows:auto 1fr">
+ <div class="card" style="grid-column:1/3"><div class="ctrl"><div class="sel">Par: EUR/USD ▾</div><div class="tf"><div>15 min</div><div class="on">1 h</div><div>4 h</div></div><div class="btn">Analizar</div><div class="muted" style="margin-left:auto">Últimas 100 velas · zona horaria Europa/Madrid</div></div></div>
+ <div class="card"><h3>Gráfico de velas · EUR/USD 1h</h3><svg id="chart" width="100%" height="520"></svg></div>
+ <div style="display:grid;gap:18px;align-content:start">
+  <div class="card verd" style="background:#052e16;border-color:#166534"><h3 style="color:#86efac">Veredicto del análisis</h3><div class="big green">COMPRA</div><div class="muted" style="margin-top:6px;color:#bbf7d0">Tendencia alcista · precio en soporte</div></div>
+  <div class="card"><h3>Precio actual</h3><div class="big">1,08542</div><div class="green" style="font-size:14px;margin-top:4px">+0,21 % en 24 h</div></div>
+  <div class="card"><h3>Resumen</h3><table><tr><td>Tendencia</td><td class="green">Alcista</td></tr><tr><td>Soporte</td><td>1,08410</td></tr><tr><td>Resistencia</td><td>1,08870</td></tr><tr><td>ATR (14)</td><td>0,00118</td></tr></table></div>
+ </div>
+</main>
+<div class="note" style="left:500px;top:106px">← 1. Elegir par y temporalidad y pulsar Analizar</div>
+<div class="note" style="left:880px;top:670px">↑ 2. Veredicto y datos que devuelve analyze()</div>
+</section>
+
+<section class="screen" id="detalle" style="position:relative">
+<header><div class="logo">Forex<span>Bot</span></div><nav><a>Panel de mercado</a><a class="on">Detalle del análisis</a><a>Estado del sistema</a></nav><div class="right"><span class="dot"></span>Datos actualizados hace 2 min</div></header>
+<main style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr">
+ <div class="card" style="grid-column:1/3;display:flex;gap:40px;align-items:center"><div><div class="muted">Par analizado</div><div class="big">EUR/USD · 1h</div></div><div><div class="muted">Veredicto</div><div class="big green">COMPRA</div></div><div><div class="muted">Confirmaciones</div><div class="big">5 / 6</div></div><div><div class="muted">Última vela</div><div class="big" style="font-size:22px">15/12/2026 00:00</div></div></div>
+ <div class="card"><h3>Reglas evaluadas</h3><table><tr><th>Regla</th><th>Resultado</th><th>Detalle</th></tr>
+ <tr><td>Tendencia por máximos y mínimos</td><td><span class="tag ok">Cumple</span></td><td>Máximos y mínimos crecientes</td></tr>
+ <tr><td>Precio en nivel (± 0,1 ATR)</td><td><span class="tag ok">Cumple</span></td><td>Soporte 1,08410</td></tr>
+ <tr><td>Ruptura falsa</td><td><span class="tag ok">Cumple</span></td><td>No rompe la tendencia</td></tr>
+ <tr><td>Vela de confirmación</td><td><span class="tag ok">Cumple</span></td><td>Cierre por encima del nivel</td></tr>
+ <tr><td>Volatilidad mínima</td><td><span class="tag ok">Cumple</span></td><td>ATR por encima del umbral</td></tr>
+ <tr><td>Distancia a resistencia</td><td><span class="tag warn">Dudoso</span></td><td>Recorrido corto</td></tr></table></div>
+ <div class="card"><h3>Niveles propuestos</h3><table><tr><th>Concepto</th><th>Precio</th></tr><tr><td>Entrada</td><td>1,08542</td></tr><tr><td>Stop loss</td><td class="red">1,08380</td></tr><tr><td>Take profit</td><td class="green">1,08860</td></tr><tr><td>Relación riesgo/beneficio</td><td>1 : 1,96</td></tr></table>
+ <h3 style="margin-top:22px">Histórico de veredictos</h3><table><tr><th>Fecha</th><th>Temporalidad</th><th>Veredicto</th></tr><tr><td>14/12 22:00</td><td>1h</td><td class="amber">ESPERAR</td></tr><tr><td>14/12 16:00</td><td>4h</td><td class="green">COMPRA</td></tr><tr><td>14/12 09:15</td><td>15 min</td><td class="red">VENTA</td></tr></table></div>
+</main>
+<div class="note" style="left:44px;top:530px">↑ Motivos del veredicto, regla a regla</div>
+</section>
+
+<section class="screen" id="estado" style="position:relative">
+<header><div class="logo">Forex<span>Bot</span></div><nav><a>Panel de mercado</a><a>Detalle del análisis</a><a class="on">Estado del sistema</a></nav><div class="right"><span class="dot"></span>Recolector activo</div></header>
+<main style="grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr">
+ <div class="card"><h3>Recolector</h3><div class="big green">Activo</div><div class="muted">Cada 5 minutos</div></div>
+ <div class="card"><h3>Base de datos</h3><div class="big green">Conectada</div><div class="muted">MySQL 8 · 127.0.0.1:3306</div></div>
+ <div class="card"><h3>Velas guardadas</h3><div class="big">48 320</div><div class="muted">7 pares · 3 temporalidades</div></div>
+ <div class="card"><h3>API Twelve Data</h3><div class="big amber">612 / 800</div><div class="muted">Peticiones usadas hoy</div></div>
+ <div class="card" style="grid-column:1/3"><h3>Pares vigilados</h3><table><tr><th>Par</th><th>Temporalidades</th><th>Última vela</th><th>Estado</th></tr>
+ <tr><td>EUR/USD</td><td>15min · 1h · 4h</td><td>15/12 00:55</td><td><span class="tag ok">Al día</span></td></tr>
+ <tr><td>GBP/USD</td><td>15min · 1h · 4h</td><td>15/12 00:55</td><td><span class="tag ok">Al día</span></td></tr>
+ <tr><td>USD/JPY</td><td>15min · 1h · 4h</td><td>15/12 00:55</td><td><span class="tag ok">Al día</span></td></tr>
+ <tr><td>GBP/JPY</td><td>15min · 1h · 4h</td><td>15/12 00:40</td><td><span class="tag warn">Retraso</span></td></tr>
+ <tr><td>AUD/USD</td><td>1h · 4h</td><td>15/12 00:00</td><td><span class="tag ok">Al día</span></td></tr></table>
+ <div class="btn" style="display:inline-block;margin-top:14px">+ Añadir par</div></div>
+ <div class="card" style="grid-column:3/5"><h3>Registro de actividad</h3><table style="font-family:Consolas,monospace;font-size:13px">
+ <tr><td class="muted">00:55:02</td><td>EUR/USD 15min: 1 vela nueva guardada</td></tr>
+ <tr><td class="muted">00:55:01</td><td>GBP/USD 15min: 1 vela nueva guardada</td></tr>
+ <tr><td class="muted">00:50:03</td><td class="amber">GBP/JPY: límite de la API, reintento en 60 s</td></tr>
+ <tr><td class="muted">00:50:00</td><td>USD/JPY 15min: 1 vela nueva guardada</td></tr>
+ <tr><td class="muted">00:00:04</td><td>Copia de seguridad diaria completada</td></tr>
+ <tr><td class="muted">00:00:01</td><td>AUD/USD 1h: 1 vela nueva guardada</td></tr></table></div>
+</main>
+</section>
+<script>
+const s=document.getElementById('chart'),W=800,H=520;let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+let p=1.0812,cs=[];for(let i=0;i<60;i++){const o=p,c=o+(r()-.43)*0.0011,hi=Math.max(o,c)+r()*.0004,lo=Math.min(o,c)-r()*.0004;p=c;cs.push([o,hi,lo,c]);}
+const mn=Math.min(...cs.map(c=>c[2]))-0.0004,mx=Math.max(...cs.map(c=>c[1]))+0.0004;const y=v=>H-30-(v-mn)/(mx-mn)*(H-60);
+let h='',x=20;for(const[o,hi,lo,c]of cs){const col=c>=o?'#22c55e':'#ef4444';h+=`<line x1="${x+5}" x2="${x+5}" y1="${y(hi)}" y2="${y(lo)}" stroke="${col}"/><rect x="${x}" y="${Math.min(y(o),y(c))}" width="10" height="${Math.max(2,Math.abs(y(o)-y(c)))}" fill="${col}"/>`;x+=13;}
+const sup=Math.min(...cs.slice(30).map(c=>c[2])),res=Math.max(...cs.map(c=>c[1]));
+for(const[v,t,col]of[[sup,'Soporte','#38bdf8'],[res,'Resistencia','#f59e0b']])h+=`<line x1="0" x2="800" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="6 4"/><text x="700" y="${y(v)-6}" fill="${col}" font-size="12">${t}</text>`;
+s.innerHTML=h;
+</script>
+</body></html>
